@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPYDER TRICK - OFICIAL</title>
+    <style>
+        :root {
+            --red-neon: #ff0000;
+            --yellow-ff: #ffcc00;
+            --green-btn: #2ecc71;
+            --bg-dark: #0a0a0a;
+            --panel-bg: #121212;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 350px;
+            background-color: var(--panel-bg);
+            border-radius: 30px;
+            padding: 20px;
+            border: 2px solid var(--red-neon);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--red-neon);
+            font-size: 26px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .tabs {
+            display: flex;
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 5px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: none;
+            color: #888;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: black;
+        }
+
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+
+        .sensi-grid {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .btn-gerar {
+            background: linear-gradient(to right, #ff4500, #ff8c00);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .aux-item {
+            background: #1a1a1a;
+            margin-bottom: 8px;
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .checkbox-custom {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--red-neon);
+        }
+
+        .btn-inject {
+            background-color: var(--green-btn);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .btn-ff {
+            background: linear-gradient(to bottom, #ffcc00, #ffa500);
+            color: black;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>SPYDER TRICK</h1>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('sensi')">Sensi</button>
+            <button class="tab-btn" onclick="openTab('auxilio')">Auxílio</button>
+        </div>
+
+        <div id="sensi" class="content-section active">
+            <button class="btn-gerar" onclick="gerarSensi()">gerar sensi vip</button>
+            <div class="sensi-grid">
+                <div>DPI: <span id="val-dpi">--</span></div>
+                <div>GERAL: <span id="val-geral">--</span></div>
+                <div>VERMELHO: <span id="val-red">--</span></div>
+                <div>2X: <span id="val-2x">--</span></div>
+                <div>4X: <span id="val-4x">--</span></div>
+                <div>BOTÃO: <span id="val-btn">--</span></div>
+            </div>
+        </div>
+
+        <div id="auxilio" class="content-section">
+            <div style="border: 1px solid var(--red-neon); padding: 8px; border-radius: 8px; margin-bottom: 10px; color: white; font-size: 12px;">
+                🎯 GRUDAR NA CABEÇA
+            </div>
+            
+            <div class="aux-item">Calibrar sensibilidade <input type="checkbox" class="checkbox-custom" checked></div>
+            <div class="aux-item">2x Grudenta <input type="checkbox" class="checkbox-custom" checked></div>
+            <div class="aux-item">120 FPS <input type="checkbox" class="checkbox-custom" checked></div>
+            <div class="aux-item">Melhor mira <input type="checkbox" class="checkbox-custom" checked></div>
+            <div class="aux-item">Reduzir recuo <input type="checkbox" class="checkbox-custom"></div>
+            <div class="aux-item">Máximo de precisão <input type="checkbox" class="checkbox-custom" checked></div>
+
+            <button class="btn-inject" onclick="alert('Auxílio Injetado!')">Injetar Auxílio</button>
+        </div>
+
+        <button class="btn-ff" onclick="abrirFF()">ENTRAR NO FREE FIRE</button>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            const sections = document.querySelectorAll('.content-section');
+            const buttons = document.querySelectorAll('.tab-btn');
+            sections.forEach(s => s.classList.remove('active'));
+            buttons.forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function gerarSensi() {
+            document.getElementById('val-dpi').innerText = Math.floor(Math.random() * (900 - 400) + 400);
+            document.getElementById('val-geral').innerText = Math.floor(Math.random() * 100);
+            document.getElementById('val-red').innerText = Math.floor(Math.random() * 100);
+            document.getElementById('val-2x').innerText = Math.floor(Math.random() * 100);
+            document.getElementById('val-4x').innerText = Math.floor(Math.random() * 100);
+            document.getElementById('val-btn').innerText = Math.floor(Math.random() * (60 - 40) + 40);
+        }
+
+        function abrirFF() {
+            window.location.href = "intent://#Intent;package=com.dts.freefireth;scheme=android-app;end";
+            setTimeout(() => {
+                window.location.href = "android-app://com.dts.freefireth";
+            }, 500);
+        }
+    </script>
+</body>
+  </html>
